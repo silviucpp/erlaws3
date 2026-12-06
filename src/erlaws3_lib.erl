@@ -46,8 +46,8 @@ single_upload(ConnPid, BucketUrl, ObjectName, AwsRegion, File, ExtraHeaders, Ret
 %%====================================================================
 initiate_multipart_upload(ConnPid, BucketUrl, ObjectName, AwsRegion, ExtraHeaders) ->
   Query = <<"uploads=">>,
-  Headers = erlaws3_headers:generate(BucketUrl, <<"POST">>, ObjectName, Query, AwsRegion, ?SCOPE),
-  case erlaws3_utils:http_post(ConnPid, <<ObjectName/binary, "?", Query/binary>>, Headers ++ ExtraHeaders, <<>>) of
+  Headers = erlaws3_headers:generate(BucketUrl, <<"POST">>, ObjectName, Query, AwsRegion, ?SCOPE, ExtraHeaders),
+  case erlaws3_utils:http_post(ConnPid, <<ObjectName/binary, "?", Query/binary>>, Headers, <<>>) of
     {ok, #{status_code := 200, body := Xml}} ->
       {ok, erlxml_utils:subel_cdata(Xml, <<"UploadId">>)};
     {_, Error} ->
